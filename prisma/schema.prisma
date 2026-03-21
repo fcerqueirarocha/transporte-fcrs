@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  FREE
+  TRIAL
+  PRO
+}
+
+enum MudancaStatus {
+  RASCUNHO
+  AGUARDANDO_COTACAO
+  COTADO
+  CONFIRMADO
+  CONCLUIDO
+  CANCELADO
+}
+
+model User {
+  id                     String    @id @default(cuid())
+  name                   String?
+  email                  String    @unique
+  emailVerified          DateTime?
+  image                  String?
+  stripeCustomerId       String?   @unique
+  stripePriceId          String?
+  stripeSubscriptionId   String?   @unique
+  stripeCurrentPeriodEnd DateTime?
+  trialEndsAt            DateTime?
+  plan                   Plan      @default(FREE)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  accounts               Account[]
+  sessions               Session[]
+  mudancas               Mudanca[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Item {
+  id              String   @id @default(cuid())
+  nome            String
+  categoria       String
+  icone_url       String?
+  largura_cm      Float
+  altura_cm       Float
+  profundidade_cm Float
+  peso_kg         Float
+  volume_m3       Float
+  createdAt       DateTime @default(now())
+}
+
+model Caminhao {
+  id             String  @id @default(cuid())
+  nome           String
+  tipo           String
+  capacidade_m3  Float
+  capacidade_kg  Float
+  comprimento_cm Float
+  largura_cm     Float
+  altura_cm      Float
+  imagem_url     String?
+}
+
+model Transportadora {
+  id               String    @id @default(cuid())
+  nome             String
+  logo_url         String?
+  nota_media       Float     @default(0)
+  total_avaliacoes Int       @default(0)
+  cidade           String
+  tipos_caminhao   String[]
+  cotacoes         Cotacao[]
+}
+
+model Mudanca {
+  id               String        @id @default(cuid())
+  userId           String
+  endereco_origem  String
+  endereco_destino String
+  data_desejada    DateTime?
+  itens            Json          @default("[]")
+  caminhao_id      String?
+  status           MudancaStatus @default(RASCUNHO)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cotacoes         Cotacao[]
+  cargaLayouts     CargaLayout[]
+}
+
+model Cotacao {
+  id               String         @id @default(cuid())
+  mudancaId        String
+  transportadoraId String
+  preco_centavos   Int
+  data_disponivel  DateTime
+  seguro_incluso   Boolean        @default(false)
+  validade         DateTime
+  createdAt        DateTime       @default(now())
+  mudanca          Mudanca        @relation(fields: [mudancaId], references: [id], onDelete: Cascade)
+  transportadora   Transportadora @relation(fields: [transportadoraId], references: [id])
+}
+
+model CargaLayout {
+  id                  String   @id @default(cuid())
+  mudancaId           String
+  caminhaoId          String
+  itens_posicionados  Json     @default("[]")
+  ocupacao_percentual Float    @default(0)
+  updatedAt           DateTime @updatedAt
+  mudanca             Mudanca  @relation(fields: [mudancaId], references: [id], onDelete: Cascade)
+}
