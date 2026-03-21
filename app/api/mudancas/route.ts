@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Check plan limits
-    const limits = PLAN_LIMITS[user.plan]
+    const limits = PLAN_LIMITS[user.plan as keyof typeof PLAN_LIMITS]
     if (limits.maxMudancasAtivas !== Infinity) {
       const activeMudancas = await db.mudanca.count({
         where: {
