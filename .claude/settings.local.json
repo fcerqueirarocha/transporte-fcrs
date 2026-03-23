@@ -22,7 +22,11 @@
       "Bash(gh repo:*)",
       "Bash(git remote:*)",
       "Bash(gh pr:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(ls /c/workshopia/.env*)",
+      "Bash(vercel whoami:*)",
+      "Bash(gh api:*)",
+      "Bash(vercel list:*)"
     ]
   }
 }
