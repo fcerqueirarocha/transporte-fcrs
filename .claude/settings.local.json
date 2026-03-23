@@ -4,7 +4,29 @@
       "WebFetch(domain:github.com)",
       "WebFetch(domain:raw.githubusercontent.com)",
       "Bash(npm install:*)",
-      "Bash(npx shadcn@latest init -d)"
+      "Bash(npx shadcn@latest init -d)",
+      "Bash(npx shadcn@latest add button card input label badge dialog select tabs progress separator avatar dropdown-menu sheet --yes)",
+      "Bash(npx storybook@latest init --skip-install)",
+      "Bash(npx storybook@latest init --yes)",
+      "Bash(npx prisma:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(git -C /c/workshopia status)",
+      "Bash(git -C /c/workshopia add app/ components/ lib/ hooks/ types/ design-system/ prisma/ middleware.ts next.config.ts package.json package-lock.json CLAUDE.md .env.example stories/ .storybook/)",
+      "Bash(git -C /c/workshopia add -f .env.example)",
+      "Bash(git -C /c/workshopia status --short)",
+      "Bash(git -C:*)",
+      "Bash(gh auth:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh repo:*)",
+      "Bash(git remote:*)",
+      "Bash(gh pr:*)",
+      "Bash(git push:*)",
+      "Bash(ls /c/workshopia/.env*)",
+      "Bash(vercel whoami:*)",
+      "Bash(gh api:*)",
+      "Bash(vercel list:*)"
     ]
   }
 }
